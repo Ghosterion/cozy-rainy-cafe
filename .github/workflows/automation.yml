@@ -1,0 +1,20 @@
+name: Cozy Rainy Cafe Automation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"
+
+jobs:
+  automation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare environment
+        run: |
+          echo "Cozy Rainy Cafe automation started"
+          echo "Date: $(date -u)"
+          echo "System ready"
