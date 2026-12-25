@@ -1,25 +1,25 @@
-name: Cozy Rainy Cafe Video Generator
+name: Cozy Rainy Cafe Automation
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: '0 12 * * *'
 
 permissions:
   contents: read
 
 jobs:
-  generate-video:
+  automation:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Install Python
-        uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.11'
 
       - name: Install FFmpeg
         run: |
@@ -27,10 +27,16 @@ jobs:
           sudo apt-get install -y ffmpeg
 
       - name: Generate video
-        run: python generate.py
+        run: |
+          python generate.py
 
-      - name: Save generated video
-        uses: actions/upload-artifact@v4
+      - name: Check video
+        run: |
+          ls -lh cozy_rainy_cafe.mp4
+          test -s cozy_rainy_cafe.mp4
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v5
         with:
           name: cozy-rainy-cafe-video
           path: cozy_rainy_cafe.mp4
